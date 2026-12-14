@@ -200,7 +200,7 @@ def filter_image(
     spec = noise_whitening(spec)
 
     if low is None and high is None:
-        mask = np.ones(spec.shape[1:])
+        mask = np.ones(spec.shape)
 
     else:
         lpass = np.inf if low is None else (spec.shape[1]) * pixel_size / low
@@ -225,7 +225,8 @@ def filter_image(
 
     if original_dim == 2:
         filt_im = filt_im[0]
-
+    
+    print(mask.shape)
     return filt_im, mask[0].astype(np.float32)
 
 
@@ -480,6 +481,7 @@ def recentre_image(images, part_locs, optics):
     centered_images = np.zeros(images.shape)
 
     for i, image in enumerate(images):
+        print(i)
         x_offset = np.round(
             part_locs.loc[i, "rlnOriginXAngst"] / optics.loc[0, "rlnImagePixelSize"]
         ).astype(int)

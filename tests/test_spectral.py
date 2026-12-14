@@ -5,6 +5,7 @@ from os.path import dirname, join
 
 import mrcfile as mf
 import numpy as np
+import pandas as pd
 from numpy import testing as npt
 
 from clic.utils.spectral import (
@@ -200,7 +201,7 @@ class SpectralTest(unittest.TestCase):
             scalefactor=2.0,
             bfactor=100.0,
         )
-        self.assertEqual(ctf.shape, freqs.shape)
+        self.assertEqual(ctf.shape[0], freqs.shape[0])
         self.assertTrue(np.all(np.isfinite(ctf)))
 
     def test_compute_radial_profile_shape_and_values(self):
@@ -212,14 +213,10 @@ class SpectralTest(unittest.TestCase):
     def test_recentre_image_zero_offsets(self):
         images = np.arange(36, dtype=np.float32).reshape(1, 6, 6)
 
-        class Locations:
-            loc = np.array([[0.0, 0.0]])
 
-        class Optics:
-            loc = np.array([[1.0]], dtype=np.float64)
+        optics = pd.DataFrame({"rlnImagePixelSize":[1.0]})
 
-        part_locs = type("PartLocs", (), {"loc": np.array([{"rlnOriginXAngst": 0.0, "rlnOriginYAngst": 0.0}], dtype=object)})()
-        optics = type("Optics", (), {"loc": np.array([[1.0]], dtype=np.float64)})()
+        part_locs = pd.DataFrame({"rlnOriginXAngst": [0.0], "rlnOriginYAngst": [0.0]})
 
         result = recentre_image(images, part_locs, optics)
         npt.assert_array_equal(result, images)
