@@ -177,7 +177,7 @@ def run(
     config = Config(**local_args)
 
     if config.model == "PCA+UMAP" and len(config.comps) == 1:
-        raise Exception(
+        raise IOError(
             "When using PCA+UMAP two components seperated by a comma must be provided!"
         )
     exp_id = random_string(6)
@@ -216,7 +216,7 @@ def run(
         if config.save_model:
             np.save(f"{batch_dir}/cents.npy", all_sinos)
         if b == 0:
-            store_images(all_ims, all_sinos, name_ids, exp_dir)
+            store_images(all_ims, all_sinos, exp_dir)
         if isinstance(name_ids, pd.DataFrame):
             if len(all_name_ids) == 0:
                 all_name_ids = name_ids
@@ -288,13 +288,20 @@ def batching(size, b_size, rng):
     Returns:
         list: List of numpy arrays or ranges, each representing a batch of indices.
     """
-    all_n = range(size)
+    all_n = np.arange(size)
+
+     
     if b_size is None:
-        return [all_n]
+        return [all_n]     
+    elif b_size <= 0:
+        raise IOError("batch size should be positive.")
     elif b_size >= size:
         print("batchsize given larger than or equal to sample size.")
         print("defaulting to no batching.")
         return [all_n]
+
+    if b_size%2!=0:
+        print(f"rounding batch size to nearest even value of {(b_size//2)*2}")
 
     size_half = int(np.floor(b_size / 2))
     batch_dist = np.array(
@@ -323,4 +330,5 @@ def batching(size, b_size, rng):
                 batch_endfill[: (size_half * 2 - max_n_arg)].astype(int),
             )
         )
+    print([batch.shape for batch in batch_dist])
     return batch_dist
