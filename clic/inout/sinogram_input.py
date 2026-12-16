@@ -344,10 +344,10 @@ def multi_mrcs(dset_path: str, ntot: int, rng: np.random.RandomState) -> int:
         1 if multiple .mrcs files, else 0.
     """
 
-    if "mrc" in dset_path.suffix:
-        files = glob(str(dset_path))
+    if dset_path.is_dir():
+        files = dset_path.glob("*.mrc*")
 
-    elif "txt" in dset_path.suffix:
+    elif dset_path.is_file():
         with open(dset_path, "r") as dpaths:
             files = [i.strip("\n") for i in dpaths if "mrc" in Path(i).suffix]
 

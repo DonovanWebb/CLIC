@@ -65,7 +65,7 @@ python -m clic.main --dataset DATA_SET [OPTIONS]
 | `-c`, `--comps NUM_COMPS` | Number of dimensionality-reduction components. |
 | `-nn`, `--nearest-neighbours NUM` | Number of nearest neighbours for UMAP and LLE. Default: `15`. |
 | `-md`, `--min-distance DISTANCE` | Minimum distance for UMAP. Default: `0.15`. |
-| `-m`, `--model MODEL` | Dimensionality-reduction technique. For example: `PCA`, `UMAP`, `TSNE`, `LLE`, `ISOMAP`, `MDS`, or `TRIMAP`. |
+| `-m`, `--model MODEL` | Dimensionality-reduction technique. For example: `PCA`, `UMAP`, `TSNE`, `LLE`, `ISOMAP`, `MDS`,`TRIMAP` or `UMAP+PCA`. |
 | `-cm`, `--cluster-method METHOD` | Cluster method when the number of clusters is unknown. Default: `hdbscan`. |
 | `-s`, `--save_model` | Save the trained model. |
 | `-l`, `--lines NLINES` | Number of sinogram lines. Default: `120`. |
@@ -76,7 +76,7 @@ python -m clic.main --dataset DATA_SET [OPTIONS]
 ## Example
 
 ```bash
-clic-run --dataset "/Path/To/PARTICLES/*.mrc" --num 10000 --batch-size 1000 --model UMAP --comps 10 --gpu --clusters 6
+clic-run --dataset /Path/To/PARTICLES/ --num 10000 --batch-size 1000 --model UMAP --comps 10 --gpu --clusters 6
 ```
 
 This example runs CLIC on 10,000 particles in overlapping batches of 1,000 particles. Dimensionality reduction is performed with UMAP using 10 components, and the dendrogram is cut to produce six clusters.
