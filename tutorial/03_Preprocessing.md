@@ -29,4 +29,13 @@ clic-run --dataset path/to/particle_dir --num 2000 --model UMAP --lowpass 10 --h
 
 ## Image downscaling
 
-Image downscaling is performed to reduce the sizes of images before they are input into the algorithms. The downscaling can be specified using the `--downscale` option. suggested image size for input into CLIC is no more than 256x256 pixels. If your images are larger than this you should use downscaling.
+Image downscaling is performed to reduce the sizes of images before they are input into the algorithms. The downscaling can be specified using the `--downscale` option. Suggested image size for input into CLIC is no more than 256x256 pixels. If your images are larger than this you should use downscaling. The value indicated after the 
+`--downscale` indicate the pixel size of the downscaled image (i.e. specifying 128 results in a 128x128 px image).
+
+## Particle centering and CTF correction
+
+If a STAR file is provided with the particle images containing defocus and origin information (such as the one produced by 2d classification in RELION), Then recentering and CTF correction can be performed. These can be specified using the `--centre-particles` and `--apply-ctf-correction` options respectively. 
+
+## Tightmasking.
+
+Tightmasking is an procedure under development in which the image around the particle is flatten. The tightmasking procedure involves generation of a mask by heavily lowpass filtering the image and binarising the image based on how much pixel intensity deviates from the mean. It may improve clustering results by removing background information. 
