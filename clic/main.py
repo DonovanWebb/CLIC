@@ -53,7 +53,7 @@ if not sys.warnoptions:
 @click.command(name="CLIC")
 @click.option("--dataset", "-ds", type=WildCardType(exists=True), help="path to data")
 @click.option("-n", "--num", help="number of particles", default=1000, type=int)
-@click.option("-b", "--batch_size", help="batch size", default=None, type=int)
+@click.option("-b", "--batch-size", help="batch size", default=None, type=int)
 @click.option(
     "-d",
     "--downscale",
@@ -74,7 +74,7 @@ if not sys.warnoptions:
     type=int,
 )
 @click.option(
-    "-ps", "--pixel_size", help="pixel size in angstroms", default=1, type=float
+    "-ps", "--pixel-size", help="pixel size in angstroms", default=1, type=float
 )
 @click.option(
     "-tm", "--tightmask", help="apply tightmask before filtering", default=None
@@ -92,7 +92,7 @@ if not sys.warnoptions:
     is_flag=True,
 )
 @click.option(
-    "-fm", "--filter_method", help="image filter method", default="butter", type=str
+    "-fm", "--filter-method", help="image filter method", default="butter", type=str
 )
 @click.option(
     "-c",
@@ -125,7 +125,7 @@ if not sys.warnoptions:
     default="hdbscan",
     type=str,
 )
-@click.option("-s", "--save_model", help="Save model", is_flag=True)
+@click.option("-s", "--save-model", help="Save model", is_flag=True)
 @click.option("-l", "--lines", help="Number of sinogram lines", default=120, type=int)
 @click.option("-g", "--gpu", help="Run on GPU", is_flag=True)
 @click.option("-k", "--clusters", help="Number of clusters", type=int)

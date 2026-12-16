@@ -17,11 +17,12 @@ CLIC accepts extracted particles and produces homogeneous particle clusters. It 
 ### Pipeline
 
 1. Input particles.
-2. Generate sinograms from the particles.
-3. Use each line of each sinogram as independent input to dimensionality reduction.
-4. Score dimensionally reduced lines by closeness.
-5. Hierarchically cluster similar lines.
-6. Cut the resulting dendrograms to produce particle clusters.
+2. Preprocess images (filtering, centering, ctf correction).
+3. Generate sinograms from the particles.
+4. Use each line of each sinogram as independent input to dimensionality reduction.
+5. Score dimensionally reduced lines by closeness.
+6. Hierarchically cluster similar lines.
+7. Cut the resulting dendrograms to produce particle clusters.
 
 ## Installation
 
@@ -50,17 +51,17 @@ python -m clic.main --dataset DATA_SET [OPTIONS]
 | Option | Description |
 |---|---|
 | `-h`, `--help` | Show help and exit. |
-| `-i`, `--dataset DATA_SET` | Input MRCs stack, directory of individual MRC particles, or particle STAR file. |
+| `-ds`, `--dataset DATA_SET` | Input MRCs stack, directory of individual MRC particles, or particle STAR file. |
 | `-n`, `--num NUM` | Total number of projections to consider. Default: `1000`. |
-| `-b`, `--batch_size BATCH_SIZE` | Overlapping batch size. Recommended: between 750 and 2000. |
+| `-b`, `--batch-size BATCH_SIZE` | Overlapping batch size. Recommended: between 750 and 2000. |
 | `-d`, `--downscale DOWN_SCALE` | Downscale the images before generating sinograms. |
 | `-hp`, `--highpass HIGH_PASS` | High-pass filter resolution in angstroms. |
 | `-lp`, `--lowpass LOW_PASS` | Low-pass filter resolution in angstroms. |
-| `-ps`, `--pixel_size PIXEL_SIZE` | Pixel size in angstroms. Default: `1`. |
+| `-ps`, `--pixel-size PIXEL_SIZE` | Pixel size in angstroms. Default: `1`. |
 | `-tm`, `--tightmask` | Apply a tight mask before filtering. |
 | `-cp`, `--centre-particles` | Centre particles if deviations exist in a STAR file. |
 | `-ctf`, `--apply-ctf-correction` | Apply CTF correction when CTF data is available. |
-| `-fm`, `--filter_method FILTER_METHOD` | Image-filtering method. Default: `butter`. |
+| `-fm`, `--filter-method FILTER_METHOD` | Image-filtering method. Default: `butter`. |
 | `-c`, `--comps NUM_COMPS` | Number of dimensionality-reduction components. |
 | `-nn`, `--nearest-neighbours NUM` | Number of nearest neighbours for UMAP and LLE. Default: `15`. |
 | `-md`, `--min-distance DISTANCE` | Minimum distance for UMAP. Default: `0.15`. |
@@ -75,7 +76,7 @@ python -m clic.main --dataset DATA_SET [OPTIONS]
 ## Example
 
 ```bash
-clic-run --dataset "/Path/To/PARTICLES/*.mrc" --num 10000 --batch_size 1000 --model UMAP --comps 10 --gpu --clusters 6
+clic-run --dataset "/Path/To/PARTICLES/*.mrc" --num 10000 --batch-size 1000 --model UMAP --comps 10 --gpu --clusters 6
 ```
 
 This example runs CLIC on 10,000 particles in overlapping batches of 1,000 particles. Dimensionality reduction is performed with UMAP using 10 components, and the dendrogram is cut to produce six clusters.
