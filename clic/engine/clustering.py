@@ -30,6 +30,7 @@ from itertools import permutations
 import matplotlib.pyplot as plt
 import numpy as np
 from numba import cuda
+import torch
 from scipy import stats
 from scipy.cluster.hierarchy import fcluster
 from sklearn.cluster import HDBSCAN, OPTICS
@@ -502,9 +503,8 @@ def clustering_main(lines, config, clic_dir, ids):
 
     cl_labels = list(range(config.num))
     cl_dict = initial_dict(lines, config.num)
-    if config.gpu:
-        print("smae")
-        print(lines.shape)
+    if config.gpu and torch.cuda.is_available():
+
         sinos = np.reshape(
             np.ascontiguousarray(lines), (config.num, config.lines, config.comps[-1])
         )
@@ -536,6 +536,7 @@ def clustering_main(lines, config, clic_dir, ids):
         disttable = d_disttable.copy_to_host()
 
     else:
+        print("Defaulting to CPU")
         scoretable = find_scoretable(cl_dict, cl_labels)  # old method
 
     if disttable is not None:

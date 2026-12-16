@@ -74,7 +74,7 @@ if not sys.warnoptions:
     type=int,
 )
 @click.option(
-    "-ps", "--pixel-size", help="pixel size in angstroms", default=1, type=float
+    "-ps", "--pixel-size", help="pixel size in angstroms", default=1.0, type=float
 )
 @click.option(
     "-tm", "--tightmask", help="apply tightmask before filtering", default=None
@@ -82,7 +82,7 @@ if not sys.warnoptions:
 @click.option(
     "-cp",
     "--centre-particles",
-    help="center particles if star file with devaitions exists",
+    help="center particles if star file with deviations exists",
     is_flag=True,
 )
 @click.option(
