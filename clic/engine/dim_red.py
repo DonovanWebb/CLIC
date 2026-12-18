@@ -93,7 +93,12 @@ def fitmodel(
     elif model_choice == "MDS":
         model = [MDS(n_components=num_comps[0])]
     elif model_choice == "TSNE":
-        model = [TSNE(n_components=num_comps[0])]
+        if num_comps[0] > 3:
+            model = [TSNE(n_components=num_comps[0],method="exact")]
+            print("TSNE with greater than 3 components requested.")
+            print("Method switched to exact. This may cause issues for large datasets.")
+        else:
+            model = [TSNE(n_components=num_comps[0])]
 
     if "UMAP" in model_choice:
         if "PCA" in model_choice:
