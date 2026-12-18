@@ -71,42 +71,6 @@ def stand_image(images: np.ndarray) -> np.ndarray:
         [x if np.std(x) == 0 else (x - np.mean(x)) / np.std(x) for x in images]
     )
 
-
-def add_noise(image: np.ndarray, rng, snr: float = 1) -> np.ndarray:
-    """
-    Add Gaussian noise to image based on signal-to-noise ratio.
-
-    Args:
-        image: Input image.
-        snr: Desired signal-to-noise ratio.
-
-    Returns:
-        Noisy image.
-    """
-    sigma = np.sqrt(np.var(image) / snr)
-    noise = rng.normal(0, sigma, image.shape)
-    return image + noise
-
-
-def add_trans(image: np.ndarray, trans: float = 0.05) -> np.ndarray:
-    """
-    Apply random translation to image.
-
-    Args:
-        image: Input image.
-        trans: Fractional translation magnitude.
-
-    Returns:
-        Translated image.
-    """
-    shift = np.random.normal(0, trans * image.shape[0])
-    direction = random.uniform(0, 2 * np.pi)
-    mat = np.float32(
-        [[1, 0, shift * np.cos(direction)], [0, 1, shift * np.sin(direction)]]
-    )
-    return cv2.warpAffine(image, mat, image.shape)
-
-
 def downscale(image: np.ndarray, ds: int) -> np.ndarray:
     """
     Resize image to ds × ds.
@@ -244,9 +208,6 @@ def preprocess(
     if image_dim == 2:
         images = images[np.newaxis]
 
-    if config.snr is not None:
-        images = np.array([add_noise(x, rng, config.snr) for x in images])
-
     ctf_params = None
 
     if config.apply_ctf_correction:
@@ -344,10 +305,10 @@ def multi_mrcs(dset_path: str, ntot: int, rng: np.random.RandomState) -> int:
         1 if multiple .mrcs files, else 0.
     """
 
-    if "mrc" in dset_path.suffix:
-        files = glob(str(dset_path))
+    if dset_path.is_dir():
+        files = dset_path.glob("*.mrc*")
 
-    elif "txt" in dset_path.suffix:
+    elif dset_path.is_file():
         with open(dset_path, "r") as dpaths:
             files = [i.strip("\n") for i in dpaths if "mrc" in Path(i).suffix]
 
