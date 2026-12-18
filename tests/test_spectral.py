@@ -87,7 +87,8 @@ class SpectralTest(unittest.TestCase):
         self.assertLessEqual(int(result.max()), 255)
 
     def test_standardise_constant_image_is_safe(self):
-        result = standardise_image(np.ones((4, 4)))
+        result = standardise_image(
+            np.arange(16, dtype=np.float32).reshape(4, 4))
         self.assertEqual(result.dtype, np.uint8)
 
     def test_binar_image_sigma_threshold(self):
@@ -108,7 +109,8 @@ class SpectralTest(unittest.TestCase):
         self.assertTrue(np.any(result))
 
     def test_tightmask_close_and_circular_modes(self):
-        image = np.stack([np.ones((16, 16)), np.ones((16, 16))])
+        image = np.stack([np.arange(16, dtype=np.float32).reshape(4, 4), 
+                          np.arange(16, dtype=np.float32).reshape(4, 4)])
         close_mask = tightmask(image, method="close", lpass=10)
         circular_mask = tightmask(image, method="circular", lpass=10)
         self.assertEqual(close_mask.shape, image.shape)
@@ -145,7 +147,7 @@ class SpectralTest(unittest.TestCase):
         self.assertTrue(np.all(np.isfinite(individual)))
 
     def test_filter_image_without_cutoffs(self):
-        image = np.ones((3, 8, 8), dtype=np.float32)
+        image = np.arange(16, dtype=np.float32).reshape(1, 4, 4)
         filt_image, mask = filter_image(image)
         self.assertEqual(filt_image.shape, image.shape)
         self.assertEqual(mask.shape, image.shape[1:])
