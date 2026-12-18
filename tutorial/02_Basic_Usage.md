@@ -63,3 +63,5 @@ within the `batch_0` subdirectory the files are:
 -`particles.star` the particle identifiers for each particle randomly selected for the batch. When batching is not used this file is equivalent to `particle_ids.txt`.
 
 -`particles_CLIC.star` Indicates the clusters to which each particle is assigned with each iteration of the cluster flattening algorithm. 
+
+the models used for the dimnesional reductions can also be saved as a `.mod` file by specifying the `--save-model` flag.

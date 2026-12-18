@@ -67,7 +67,7 @@ python -m clic.main --dataset DATA_SET [OPTIONS]
 | `-md`, `--min-distance DISTANCE` | Minimum distance for UMAP. Default: `0.15`. |
 | `-m`, `--model MODEL` | Dimensionality-reduction technique. For example: `PCA`, `UMAP`, `TSNE`, `LLE`, `ISOMAP`, `MDS`,`TRIMAP` or `UMAP+PCA`. |
 | `-cm`, `--cluster-method METHOD` | Cluster method when the number of clusters is unknown. Default: `hdbscan`. |
-| `-s`, `--save_model` | Save the trained model. |
+| `-s`, `--save-model` | Save the trained model. |
 | `-l`, `--lines NLINES` | Number of sinogram lines. Default: `120`. |
 | `-g`, `--gpu` | Run on CUDA-enabled GPU. |
 | `-k`, `--clusters NUM_CLUSTERS` | Number of clusters to produce. |
