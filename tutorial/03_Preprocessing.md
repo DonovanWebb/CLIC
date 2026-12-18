@@ -36,6 +36,6 @@ Image downscaling is performed to reduce the sizes of images before they are inp
 
 If a STAR file is provided with the particle images containing defocus and origin information (such as the one produced by 2d classification in RELION), Then recentering and CTF correction can be performed. These can be specified using the `--centre-particles` and `--apply-ctf-correction` options respectively. 
 
-## Tightmasking.
+## Tightmasking
 
 Tightmasking is an procedure under development in which the image around the particle is flatten. The tightmasking procedure involves generation of a mask by heavily lowpass filtering the image and binarising the image based on how much pixel intensity deviates from the mean. It may improve clustering results by removing background information. It can be used by calling the `--tightmask` option.
