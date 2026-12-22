@@ -214,7 +214,7 @@ def run(
             config, part_locs, batch, optics, rng
         )
         if config.save_model:
-            np.save(f"{batch_dir}/cents.npy", all_sinos)
+            np.save(f"{batch_dir}/original_space.npy", all_sinos)
         if b == 0:
             store_images(all_ims, all_sinos, exp_dir)
         if isinstance(name_ids, pd.DataFrame):
@@ -243,7 +243,7 @@ def run(
             )
 
             if config.save_model:
-                np.save(f"{batch_dir}/cents.npy", all_sinos)
+                np.save(f"{batch_dir}/reduced_space.npy", lines_reddim)
 
         else:
             lines_reddim = all_sinos

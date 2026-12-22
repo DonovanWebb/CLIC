@@ -5,6 +5,7 @@ from os.path import dirname, join
 
 import mrcfile as mf
 import numpy as np
+import pandas as pd
 from numpy import testing as npt
 
 from clic.inout.sinogram_input import *
@@ -52,3 +53,18 @@ class SinogramInputTest(unittest.TestCase):
 
         npt.assert_array_equal(self.sino.shape, sinogram.shape)
         npt.assert_array_almost_equal(self.sino, sinogram.astype(np.float32))
+
+    def test_populate_ctf_params_requires_defocus_columns(self):
+        cases = (
+            ([], "rlnDefocusU, rlnDefocusV"),
+            (["rlnDefocusU"], "rlnDefocusV"),
+            (["rlnDefocusV"], "rlnDefocusU"),
+        )
+        for columns, missing_columns in cases:
+            with self.subTest(columns=columns):
+                part_locs = pd.DataFrame(columns=columns)
+                with self.assertRaisesRegex(
+                    ValueError,
+                    f"part_locs is missing required columns: {missing_columns}",
+                ):
+                    populate_ctf_params(part_locs, pd.DataFrame())

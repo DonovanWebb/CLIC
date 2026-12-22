@@ -232,4 +232,4 @@ def test_run_uses_save_model_outputs(tmp_path, monkeypatch):
             rng=np.random.RandomState(42),
         )
 
-    assert (tmp_path / "exp_save12" / "batch_0" / "cents.npy").exists()
+    assert (tmp_path / "exp_save12" / "batch_0" / "original_space.npy").exists()
