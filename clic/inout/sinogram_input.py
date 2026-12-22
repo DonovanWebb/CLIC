@@ -260,9 +260,6 @@ def preprocess_multi(
         Tuple of (sinogram, preprocessed image).
     """
 
-    if config.snr is not None:
-        images = add_noise(images, rng, config.snr)
-
     ctf_params = None
 
     if images.ndim == 2:
