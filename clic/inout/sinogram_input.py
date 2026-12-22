@@ -169,6 +169,15 @@ def gblur(im: np.ndarray) -> np.ndarray:
 
 def populate_ctf_params(part_locs: pd.DataFrame, optics: pd.DataFrame) -> dict:
 
+    required_columns = ("rlnDefocusU", "rlnDefocusV")
+    missing_columns = [
+        column for column in required_columns if column not in part_locs.columns
+    ]
+    if missing_columns:
+        raise ValueError(
+            f"part_locs is missing required columns: {', '.join(missing_columns)}"
+        )
+
     ctf_params = [
         {
             "defocusu": part_locs.loc[i, "rlnDefocusU"],

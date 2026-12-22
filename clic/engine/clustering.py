@@ -499,7 +499,7 @@ def clustering_main(lines, config, clic_dir, ids):
         else None.
     """
     if config.clusters is None:
-        return clustering_unknown(lines, config, centroids=False)
+        return clustering_unknown(lines, config, centroids=True)
 
     cl_labels = list(range(config.num))
     cl_dict = initial_dict(lines, config.num)

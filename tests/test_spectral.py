@@ -223,6 +223,14 @@ class SpectralTest(unittest.TestCase):
         result = recentre_image(images, part_locs, optics)
         npt.assert_array_equal(result, images)
 
+    def test_recentre_image_requires_origin_columns(self):
+        images = np.zeros((1, 6, 6))
+        part_locs = pd.DataFrame({"rlnOriginXAngst": [0.0]})
+        optics = pd.DataFrame({"rlnImagePixelSize": [1.0]})
+
+        with self.assertRaisesRegex(ValueError, "rlnOriginYAngst"):
+            recentre_image(images, part_locs, optics)
+
 
 if __name__ == "__main__":
     unittest.main()

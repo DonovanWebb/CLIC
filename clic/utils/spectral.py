@@ -480,8 +480,16 @@ def recentre_image(images, part_locs, optics):
 
     centered_images = np.zeros(images.shape)
 
+    required_columns = ("rlnOriginXAngst", "rlnOriginYAngst")
+    missing_columns = [
+        column for column in required_columns if column not in part_locs.columns
+    ]
+    if missing_columns:
+        raise ValueError(
+            f"part_locs is missing required columns: {', '.join(missing_columns)}"
+        )
+
     for i, image in enumerate(images):
-        print(i)
         x_offset = np.round(
             part_locs.loc[i, "rlnOriginXAngst"] / optics.loc[0, "rlnImagePixelSize"]
         ).astype(int)
